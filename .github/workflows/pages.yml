@@ -1,0 +1,63 @@
+# Publishes finnish.andrew-quinn.me: this repository's page at the top, and the Selkouutiset
+# Archive in its folder /selkouutiset-archive/.
+#
+# GitHub Pages gives a domain to one repository, this one. The archive builds itself in its
+# own repository, puts the result in its `site` release, and then pushes an empty commit to
+# this repository's `archive-updated` branch, which starts this workflow. That branch holds
+# nothing: what is published always comes from `main`.
+name: Publish
+
+on:
+  push:
+    branches: [main, archive-updated]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One at a time; of those waiting, only the latest is run.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  ARCHIVE: https://github.com/hiAndrewQuinn/selkouutiset-archive/releases/download/site/site.tar.gz
+  # The archive had 9,145 pages when it moved here, and only grows.
+  ARCHIVE_PAGES_AT_LEAST: 9000
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: https://finnish.andrew-quinn.me/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: page
+      - name: Put the two together
+        run: |
+          mkdir site
+          cp -r page/. site/
+          rm -rf site/.git site/.github
+          curl -fsSL --retry 5 --retry-all-errors --retry-delay 10 -o archive.tar.gz "$ARCHIVE"
+          mkdir site/selkouutiset-archive
+          tar -xzf archive.tar.gz -C site/selkouutiset-archive
+      - name: Check that both are whole
+        # A failure here publishes nothing: the site stays as it was.
+        run: |
+          test -s site/index.html
+          test -s site/selkouutiset-archive/index.html
+          test -s site/selkouutiset-archive/pagefind/pagefind-ui.js
+          pages=$(find site/selkouutiset-archive -name '*.html' | wc -l)
+          echo "$pages pages in the archive"
+          test "$pages" -ge "$ARCHIVE_PAGES_AT_LEAST"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
