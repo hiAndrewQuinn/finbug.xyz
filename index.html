@@ -43,7 +43,28 @@
       text-decoration: none;
       font-size: 0.85em;
     }
+
+    /* --- Projects: the text, and a short silent video of the thing in use --- */
+    .project { margin-block-end: 2.5rem; }
+    .demo { position: relative; aspect-ratio: 8 / 5; margin: 0 0 1.1em; overflow: clip; border: 1px solid var(--rule-soft); border-radius: 0.6em; background: var(--code-bg); }
+    .demo video { display: block; inline-size: 100%; block-size: 100%; }
+    .demo button { position: absolute; inset-block-start: 0; inset-inline-end: 0; display: grid; place-items: center; inline-size: 44px; block-size: 44px; padding: 0; border: 0; background: none; color: var(--text); cursor: pointer; }
+    .demo button span { display: grid; place-items: center; inline-size: 28px; block-size: 28px; border-radius: 50%; background: var(--bg); box-shadow: 0 0 0 1px var(--rule-soft); }
+    .demo svg { inline-size: 13px; block-size: 13px; fill: currentColor; }
+    .demo:not(.paused) .play, .demo.paused .pause { display: none; }
+
+    @media (min-width: 62rem) {
+      body { max-inline-size: 76rem; }
+      header > p, #other-projects > p, #support { max-inline-size: 46rem; }
+      .project { display: grid; grid-template: "title demo" auto "about demo" 1fr / minmax(0, 1fr) minmax(0, 1.1fr); column-gap: 2.75rem; margin-block-start: 3.25rem; }
+      .project > :is(h2, h3) { grid-area: title; margin-block-start: 0; }
+      .project > .demo { grid-area: demo; align-self: start; margin: 0; }
+      .project > .about { grid-area: about; }
+      .project > :is(.example, pre) { grid-column: 1 / -1; }
+      .project > .example { margin-block: 1.5rem 0; }
+    }
     </style>
+    <script src="demos.js" defer></script>
 
   </head>
   <body>
@@ -76,8 +97,12 @@
       </nav>
     </header>
     <main>
-      <section id="finfreq-decks">
+      <section id="finfreq-decks" class="project">
         <h2>Finfreq - Anki frequency decks</h2>
+        <figure class="demo" data-demo="finfreq" data-label="A Finnish word on an Anki flashcard. The answer shows its English meaning and example sentences, and the next word follows.">
+          <noscript><video src="media/finfreq-light.mp4" poster="media/finfreq-light.webp" width="1280" height="800" controls muted loop playsinline preload="none" aria-label="A Finnish word on an Anki flashcard. The answer shows its English meaning and example sentences, and the next word follows."></video></noscript>
+        </figure>
+        <div class="about">
         <p>Anki decks of the most common Finnish words, each with Wiktionary definitions and example sentences. Download the <code>.apkg</code> that matches the register you care about and import it directly into Anki (<code>File &gt; Import</code>). These used to be published as shared decks on AnkiWeb; they're now hosted here as direct downloads instead.</p>
         <ul>
           <li><a href="https://github.com/hiAndrewQuinn/finbug.xyz/releases/download/decks-2026-08/finfreq.apkg"><code>finfreq</code></a> - 1,000 words common to every register (blended). <strong>Start here if you're totally new.</strong></li>
@@ -88,36 +113,60 @@
           <li><a href="https://github.com/hiAndrewQuinn/finbug.xyz/releases/download/decks-2026-08/finfreq20k-web.apkg"><code>finfreq20k-web</code></a> - 20,000 words, general web crawl</li>
           <li><a href="https://github.com/hiAndrewQuinn/finbug.xyz/releases/download/decks-2026-08/finfreq50k-opensubtitles.apkg"><code>finfreq50k-opensubtitles</code></a> - 50,000 spoken word forms (surface forms, not lemmas)</li>
         </ul>
+        </div>
       </section>
-      <section id="tsk">
+      <section id="tsk" class="project">
         <h2><a href="https://taskusanakirja.com">🕸️ Taskusanakirja (<code>tsk</code>) - very fast Finnish-English dictionary</a></h2>
+        <figure class="demo" data-demo="tsk" data-label="Typing järvellä in Taskusanakirja finds the base word järvi, a lake. Then the lists of matching words and inflected forms scroll by.">
+          <noscript><video src="media/tsk-light.mp4" poster="media/tsk-light.webp" width="1280" height="800" controls muted loop playsinline preload="none" aria-label="Typing järvellä in Taskusanakirja finds the base word järvi, a lake. Then the lists of matching words and inflected forms scroll by."></video></noscript>
+        </figure>
+        <div class="about">
         <p>A <strong>very fast pocket dictionary</strong> that <strong>searches as you type</strong> for instant Finnish-English lookups. It now runs <strong>right in your browser</strong> - go to <a href="https://taskusanakirja.com">taskusanakirja.com</a> and start typing, no download and no sign-up. That will make it click faster than I possibly could in writing.</p>
         <p>Just want a look first? <a href="https://taskusanakirja.com/video/short">Watch the short video</a>.</p>
         <p>I designed this specifically for the use case of, you're reading a book, and you want to look up the meaning of a new word as fast as possible, oftentimes without even typing in the whole word. Single-executable downloads are available for <strong>Mac, Windows, and Linux</strong>, straight from the same page. Don't let the old timey interface fool you - it will still work!</p>
+        </div>
       </section>
-      <section id="selkouutiset-archive">
+      <section id="selkouutiset-archive" class="project">
         <h2><a href="https://finnish.andrew-quinn.me/selkouutiset-archive/">🕸️ Andrew's Selkouutiset Archive</a></h2>
+        <figure class="demo" data-demo="selkouutiset-archive" data-label="Searching the archive for jouluvaloja, Christmas lights, opening an article about them, and switching it to English.">
+          <noscript><video src="media/selkouutiset-archive-light.mp4" poster="media/selkouutiset-archive-light.webp" width="1280" height="800" controls muted loop playsinline preload="none" aria-label="Searching the archive for jouluvaloja, Christmas lights, opening an article about them, and switching it to English."></video></noscript>
+        </figure>
+        <div class="about">
         <p>A chronological archive of YLE's Selkouutiset with English translations for every article.</p>
         <p>I originally started this project after realizing that the YLE.fi website doesn't seem to have any obvious way to get a given article based on its date. Over time it actually grew to be my preferred way to read the news - the HTML is as simple as possible, so the page loads really really fast.</p>
+        </div>
       </section>
       <section id="other-projects">
         <h2>Other projects</h2>
-        <section id="finnish-vocabulary-masker">
+        <section id="finnish-vocabulary-masker" class="project">
           <h3><a href="https://hiandrewquinn.github.io/finnish-vocabulary-masker/">🕸️ Andrew's Finnish Vocabulary Masker</a></h3>
+          <figure class="demo" data-demo="finnish-vocabulary-masker" data-label="Typing kahvila shows its shape as xUxxExU, and then as punctuation marks.">
+            <noscript><video src="media/finnish-vocabulary-masker-light.mp4" poster="media/finnish-vocabulary-masker-light.webp" width="1280" height="800" controls muted loop playsinline preload="none" aria-label="Typing kahvila shows its shape as xUxxExU, and then as punctuation marks."></video></noscript>
+          </figure>
+          <div class="about">
           <p>A simple JavaScript-based vocabulary masker, to help you see the "shapes" of Finnish words on e.g. your vocabulary flashcards without actually giving away the word itself. <strong>No download needed</strong>, just visit the page!</p>
           <p>The punctuation mask I have actually already used on finfreq10k and finfreq; I just decided to pull out the JavaScript logic to put it on its own easy-to-access page.</p>
-          <!-- No official screenshot available; please provide one if desired -->
+          </div>
         </section>
-        <section id="audio2anki">
+        <section id="audio2anki" class="project">
           <h3><a href="https://github.com/hiAndrewQuinn/audio2anki"><code>audio2anki</code> - Generate listening Anki flashcards</a></h3>
+          <figure class="demo" data-demo="audio2anki" data-label="audio2anki writes down the Finnish in a sound file and turns it into Anki cards: sound on the front, text on the back.">
+            <noscript><video src="media/audio2anki-light.mp4" poster="media/audio2anki-light.webp" width="1280" height="800" controls muted loop playsinline preload="none" aria-label="audio2anki writes down the Finnish in a sound file and turns it into Anki cards: sound on the front, text on the back."></video></noscript>
+          </figure>
+          <div class="about">
           <p>Transcribe videos with Whisper and create Anki flashcards with audio on the front and transcript on the back.</p>
           <p>This isn't actually Finnish specific, but I built it to help with learning Finnish, so I'm including it here.</p>
-          <!-- No official screenshot available; please provide one if desired -->
+          </div>
         </section>
-        <section id="finstem">
+        <section id="finstem" class="project">
           <h3><a href="https://github.com/hiAndrewQuinn/finstem"><code>finstem</code> - reverse-conjugate/decline Finnish words</a></h3>
+          <figure class="demo" data-demo="finstem" data-label="finstem gives the dictionary form of each word in a Finnish sentence.">
+            <noscript><video src="media/finstem-light.mp4" poster="media/finstem-light.webp" width="1280" height="800" controls muted loop playsinline preload="none" aria-label="finstem gives the dictionary form of each word in a Finnish sentence."></video></noscript>
+          </figure>
+          <div class="about">
           <p>A tiny command-line program to reverse-lemmatize Finnish words and link to the real Wiktionary entry.</p>
-          <p>This one is probably best explained with an example:</p>
+          </div>
+          <p class="example">A longer example, with links to Wiktionary:</p>
           <pre>
 ❯ python finstem.py aiemminkin
 aiemminkin           -&gt; aiemmin         https://en.wiktionary.org/wiki/aiemmin#Finnish
@@ -135,16 +184,25 @@ p&auml;&auml;sen               -&gt; p&auml;&auml;st&auml;          https://en.w
                      -&gt; &auml;&auml;nest&auml;&auml;        https://en.wiktionary.org/wiki/&auml;&auml;nest&auml;&auml;#Finnish
         </pre>
         </section>
-        <section id="selkokortti">
+        <section id="selkokortti" class="project">
           <h3><a href="https://github.com/Selkouutiset-Archive/selkokortti"><code>selkokortti</code> - Selkouutiset Archive Anki flashcards</a></h3>
+          <figure class="demo" data-demo="selkokortti" data-label="selkokortti turns a day of easy Finnish news into Anki cards, with Finnish on the front and English on the back.">
+            <noscript><video src="media/selkokortti-light.mp4" poster="media/selkokortti-light.webp" width="1280" height="800" controls muted loop playsinline preload="none" aria-label="selkokortti turns a day of easy Finnish news into Anki cards, with Finnish on the front and English on the back."></video></noscript>
+          </figure>
+          <div class="about">
           <p>A Python script to generate mass dumps of Anki cards from the Selkouutiset Archive.</p>
           <p>If you don't want to run the script yourself, every six months under the "Releases" page I also post a 6-month download dump of the last 8 months of news. These average about 5000 cards in total.</p>
           <p>If you're new enough to the Finnish language that even Selkouutiset is still a little much for you, you might get a lot of value out of this.</p>
+          </div>
         </section>
-        <section id="finyap">
+        <section id="finyap" class="project">
           <h3><a href="https://github.com/hiAndrewQuinn/finyap"><code>finyap</code> - learn Finnish by writing Finnish, with guardrails</a></h3>
+          <figure class="demo" data-demo="finyap" data-label="A round of finyap: the English sentence is shown, and the Finnish one is typed word by word.">
+            <noscript><video src="media/finyap-light.mp4" poster="media/finyap-light.webp" width="1280" height="800" controls muted loop playsinline preload="none" aria-label="A round of finyap: the English sentence is shown, and the Finnish one is typed word by word."></video></noscript>
+          </figure>
+          <div class="about">
           <p>This is my latest 'big' project here. <strong>Still in early alpha</strong>, as of 2025-06-14, but it builds off of my earlier projects like <a href="https://hiandrewquinn.github.io/finnish-vocabulary-masker/">Andrew's Finnish Vocabulary Masker</a> to help people practice actively writing entire grammatically-correct sentences in Finnish pulled from Tatoeba.</p>
-          <!-- No official screenshot available; please provide one if desired -->
+          </div>
         </section>
         <p>I have more tools and experiments, for Finnish and beyond, on <a href="https://github.com/hiAndrewQuinn">my GitHub profile</a>.</p>
       </section>
